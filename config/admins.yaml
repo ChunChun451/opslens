@@ -1,0 +1,9 @@
+# People who can sign in as admin (the whole floor, problems, plan). Edit the names freely;
+# "id" is what they sign in with and must stay unique. Everyone uses the demo password
+# (DEMO_PASSWORD in .env). After editing, rerun `python -m opslens.seed` if Postgres is on.
+admins:
+  - {id: admin, name: "Ops admin"}
+  - {id: priya, name: "Priya S. (floor manager)"}
+  - {id: arjun, name: "Arjun T. (shift lead)"}
+  - {id: meera, name: "Meera J. (quality lead)"}
+  - {id: kabir, name: "Kabir N. (workforce planner)"}

@@ -1,0 +1,17 @@
+# Never upload secrets: set GEMINI_API_KEY / GROQ_API_KEY in the Vercel dashboard instead.
+.env
+.env.*
+!.env.example
+.venv
+.venv-*
+.claude
+.git
+__pycache__
+*.pyc
+.pytest_cache
+.pytest_tmp
+tests
+docs/v2/*.pdf
+data/public
+eval/parts
+*.sqlite

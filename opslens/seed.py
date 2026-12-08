@@ -19,6 +19,11 @@ def demo_password() -> str:
     return os.environ.get("DEMO_PASSWORD", "123")
 
 
+def admin_list() -> list[dict]:
+    admins = load_config("admins").get("admins") or []
+    return [{"id": str(a["id"]).lower(), "name": a["name"]} for a in admins] or [{"id": "admin", "name": "Ops admin"}]
+
+
 def split(cell) -> list[str]:
     return [x for x in str(cell).split("|") if x and x != "nan"]
 
@@ -41,7 +46,7 @@ def seed(conn) -> dict[str, int]:
                  [int(d) for d in split(a.days_off)], int(a.max_concurrent)))
         conn.execute("delete from users where role = 'lead'")
         password = hasher.hash(demo_password())
-        users = [(f"admin@{DEMO_DOMAIN}", "Ops admin", "admin", None, None)]
+        users = [(f"{a['id']}@{DEMO_DOMAIN}", a["name"], "admin", None, None) for a in admin_list()]
         users += [(f"{a.agent_id.lower()}@{DEMO_DOMAIN}", a.name, "agent", a.team, a.agent_id) for a in agents.itertuples()]
         for email, name, role, team, agent_code in users:
             conn.execute(

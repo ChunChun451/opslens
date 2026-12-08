@@ -50,10 +50,10 @@ def database_up() -> bool:
 
 
 def floor_user(opslens_session: str | None = Cookie(default=None)) -> dict | None:
-    from server.auth import current_user
+    from server.auth import current_user, offline_user
 
     if not database_up():
-        return None
+        return offline_user(opslens_session)
     return current_user(opslens_session)
 
 
